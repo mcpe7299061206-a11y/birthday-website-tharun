@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+    text-align:center;
+    overflow-x:hidden;
+    color:#fff;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+h1{
+    font-size:4rem;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{ text-shadow:0 0 10px #fff; }
+    to{ text-shadow:0 0 30px #ff4da6; }
+}
+
+.subtitle{
+    font-size:1.3rem;
+    margin-top:15px;
+}
+
+.countdown{
+    display:flex;
+    gap:20px;
+    margin-top:30px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.box{
+    background:rgba(255,255,255,0.2);
+    padding:20px;
+    border-radius:20px;
+    min-width:100px;
+    backdrop-filter:blur(10px);
+}
+
+.number{
+    font-size:2rem;
+    font-weight:bold;
+}
+
+.gallery{
+    padding:60px 20px;
+}
+
+.gallery h2{
+    margin-bottom:30px;
+}
+
+.photos{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.photos img{
+    width:250px;
+    height:300px;
+    object-fit:cover;
+    border-radius:20px;
+    transition:0.4s;
+    box-shadow:0 5px 20px rgba(0,0,0,0.3);
+}
+
+.photos img:hover{
+    transform:scale(1.05);
+}
+
+.message{
+    padding:60px 20px;
+    font-size:1.2rem;
+    max-width:800px;
+    margin:auto;
+}
+
+.heart{
+    position:fixed;
+    top:-20px;
+    color:red;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh);
+    }
+}
+
+button{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    font-size:1rem;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<audio id="music" loop>
+    <source src="SONG FOR HTML.mp3" type="audio/mpeg">
+</audio>
+
+<section class="hero">
+    <h1>🎂 Happy Birthday mahh🎂</h1>
+    <h2>THESHINA ❤️❤️❤️</h2>
+
+    <p class="subtitle">
+        
+    </p>
+
+    <button onclick="playMusic()">🎵 Play Music</button>
+
+    <div class="countdown">
+        <div class="box">
+            <div class="139" id="days">0</div>
+            Days
+        </div>
+        <div class="box">
+            <div class="15" id="hours">0</div>
+            Hours
+        </div>
+        <div class="box">
+            <div class="30" id="minutes">0</div>
+            Minutes
+        </div>
+        <div class="box">
+            <div class="1" id="seconds">0</div>
+            Seconds
+        </div>
+    </div>
+</section>
+
+<section class="gallery">
+    <h2>📸 Beautiful Memories</h2>
+
+    <div class="photos">
+        <img src="871.jpg" alt="">
+        <img src="872.jpg" alt="">
+        <img src="873.jpg" alt="">
+        <img src="874.jpg" alt="">
+    </div>
+</section>
+
+<section class="message">
+    <h2>💌 A Special Message</h2>
+    <br>
+    <p>
+        I was having a normal day until you crossed my mind(First Scene).
+        You make ordinary moments feel special(Crossing your path).
+        I think my smile has a favorite reason, and it's you(You gave my life a reason to live ).
+        If being cute was a crime, you'd be serving a life sentenc(For you i will kidnap someone that you will hate).
+        You make my heart forget how to act normal(Always of your thought).
+        I LOVE YOU FOREVER MAHHH 
+        Don't leave me alone becaz i will be broken without you(Happiest birthdays incoming now onwards)
+    </p>
+</section>
+
+<script>
+function playMusic(){
+    document.getElementById("music").play();
+}
+
+const birthday = new Date("June 27, 2026 00:00:00").getTime();
+
+setInterval(() => {
+    const now = new Date().getTime();
+    const distance = birthday - now;
+
+    document.getElementById("days").innerHTML =
+        Math.floor(distance/(1000*60*60*24));
+
+    document.getElementById("hours").innerHTML =
+        Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+
+    document.getElementById("minutes").innerHTML =
+        Math.floor((distance%(1000*60*60))/(1000*60));
+
+    document.getElementById("seconds").innerHTML =
+        Math.floor((distance%(1000*60))/1000);
+},1000);
+
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+15)+"px";
+    heart.style.animationDuration=(Math.random()*3+3)+"s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+}
+
+setInterval(createHeart,300);
+</script>
+
+</body>
+</html>
